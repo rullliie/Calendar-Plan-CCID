@@ -1,197 +1,238 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timeline Planner</title>
+<meta name="theme-color" content="#f6f7fb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fafaf7;--card:#fff;--tx:#1f2328;--mut:#6b7280;--line:#e5e5df;--acc:#2f6fed;--wk:#f3f3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181c;--card:#1e2126;--tx:#e8eaed;--mut:#9aa0a6;--line:#2e3238;--acc:#6b9bff;--wk:#1a1d21;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#16181c;--card:#1e2126;--tx:#e8eaed;--mut:#9aa0a6;--line:#2e3238;--acc:#6b9bff;--wk:#1a1d21;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1000px;margin:0 auto;padding:14px}
-h1{font-size:19px;margin:0 0 10px}
-.bar-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-button,select,input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-button{cursor:pointer}button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-button.on{border-color:var(--acc);color:var(--acc);font-weight:600}
-.sp{flex:1}
-.mon{font-weight:600;min-width:130px;text-align:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px}
-.scroll{overflow-x:auto}
-.row{display:grid;grid-template-columns:130px repeat(var(--n),28px);align-items:center;min-height:34px;border-bottom:1px solid var(--line);background-image:repeating-linear-gradient(90deg,transparent 0 27px,var(--line) 27px 28px);background-position:130px 0;background-repeat:no-repeat;background-size:calc(28px*var(--n)) 100%}
-.row.hd{background-image:none;text-align:center;font-size:11px;color:var(--mut)}
-.hd div{padding:3px 0}.hd .we{background:var(--wk)}.hd .td{color:var(--acc);font-weight:700}
-.lbl{grid-row:1;grid-column:1;position:sticky;left:0;background:var(--card);padding:0 8px 0 2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2;height:100%;display:flex;align-items:center}
-.bar{grid-row:1;height:22px;border-radius:6px;color:#fff;font-size:12px;padding:2px 7px;overflow:hidden;white-space:nowrap;cursor:pointer;margin:0 1px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.cal>div{background:var(--card);min-height:76px;padding:3px;font-size:11px;cursor:pointer;min-width:0}
-.cal .dh{min-height:0;text-align:center;color:var(--mut);cursor:default;padding:5px}
-.cal .we{background:var(--wk)}.cal .td b{color:var(--acc)}
-.chip{display:block;color:#fff;border-radius:4px;padding:1px 4px;margin-top:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.form .full{grid-column:1/-1}
-.form label{font-size:12px;color:var(--mut);display:block}
-.form input,.form select,.form textarea{width:100%}
-.cat{display:flex;gap:6px;align-items:center;margin-bottom:6px}
-.cat input[type=color]{width:38px;height:32px;padding:2px}
-.cat input[type=text]{flex:1}
-textarea.js{width:100%;height:110px;font:12px/1.4 ui-monospace,monospace}
-.mut{color:var(--mut);font-size:13px}
-.empty{padding:22px;text-align:center;color:var(--mut)}
-[hidden]{display:none!important}
+:root{--bg:#f5f6fa;--panel:#fff;--ink:#202432;--muted:#858b9a;--line:#e8eaf0;--blue:#3478f6;--shadow:0 8px 28px rgba(31,42,68,.055);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:34px 28px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:13px}.brand-icon{width:46px;height:46px;border-radius:15px;background:#e9f0ff;color:var(--blue);display:grid;place-items:center;font-size:23px}
+h1{font-size:25px;letter-spacing:-.8px;margin:0 0 3px}.subtitle{font-size:13px;color:var(--muted)}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px 14px;font-weight:650;font-size:13px;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.ghost{background:transparent}.btn.danger{color:#d64b56}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:19px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat-label{font-size:12px;color:var(--muted);font-weight:600}.stat-num{font-size:27px;font-weight:800;margin-top:4px;letter-spacing:-1px}
+.workspace{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.toolbar{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tabs{display:flex;background:#f2f4f8;padding:4px;border-radius:12px;gap:3px}.tab{border:0;background:transparent;padding:9px 17px;border-radius:9px;color:#747b8a;font-weight:700;font-size:13px}.tab.active{background:white;color:var(--blue);box-shadow:0 2px 8px #20243212}
+.month-nav{display:flex;align-items:center;gap:13px}.month-title{font-size:17px;font-weight:800;min-width:175px;text-align:center}.icon-btn{width:35px;height:35px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:18px;color:#697184}
+.toolbar-right{display:flex;align-items:center;gap:8px}
+.calendar-wrap{padding:20px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line);border-radius:12px;overflow:hidden}
+.weekday{padding:12px 8px;text-align:center;background:#fafbfc;color:#777f8e;font-size:12px;font-weight:700;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day{min-height:112px;padding:9px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:white;position:relative;cursor:pointer;transition:background .12s}
+.day:hover{background:#f8faff}.day.out{background:#fbfbfc;color:#c1c5ce}.day.today .day-num{background:var(--blue);color:white}
+.day-num{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:700;margin-bottom:6px}
+.event-chip{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:5px 7px;margin:4px 0 0;color:white;font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.more{font-size:10px;color:var(--muted);padding:3px 4px}
+.agenda-view{padding:22px;display:grid;gap:22px}.month-group h3{font-size:12px;letter-spacing:1.1px;color:#818898;margin:0 0 11px}
+.agenda-row{display:grid;grid-template-columns:66px 1fr auto;gap:14px;align-items:center;margin:9px 0}
+.datebox{border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;background:#fafbfc}.datebox strong{display:block;font-size:23px;line-height:1.1}.datebox span{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.5px}
+.agenda-card{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:12px 14px;min-width:0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.agenda-card h4{margin:0 0 4px;font-size:14px}.agenda-meta{font-size:11px;color:var(--muted);display:flex;gap:9px;flex-wrap:wrap}
+.category-pill{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.empty{text-align:center;padding:48px 15px;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.panel h3{margin:0;font-size:15px}
+.category-list{display:grid;gap:9px}.category-item{display:flex;align-items:center;gap:10px}.swatch{width:17px;height:17px;border:0;border-radius:5px;flex:none}.category-name{font-size:13px;font-weight:600;flex:1}.mini-btn{border:0;background:transparent;color:#a1a6b1;font-size:17px;padding:3px 7px}.mini-btn:hover{color:#d64b56}
+.category-add{display:flex;gap:7px;margin-top:12px}.category-add input{min-width:0;flex:1}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);width:100%;outline:none;font-size:13px}input:focus,select:focus,textarea:focus{border-color:#8bb2ff;box-shadow:0 0 0 3px #3478f619}
+input[type=color]{width:39px;height:39px;padding:4px;cursor:pointer}
+.help{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+.modal-backdrop{position:fixed;inset:0;background:#17203370;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.open{display:flex}
+.modal{background:white;border-radius:18px;width:min(510px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 80px #10182d40}
+.modal-head{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font-size:17px;margin:0}.modal-body{padding:20px;display:grid;gap:13px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:700;color:#626a7a}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.modal-actions{display:flex;justify-content:space-between;gap:8px;padding:0 20px 20px}.modal-actions-right{display:flex;gap:8px;margin-left:auto}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#202432;color:white;padding:11px 16px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){.app{padding:22px 13px 38px}.topbar{align-items:flex-start}.top-actions .btn span{display:none}.stats{gap:8px}.stat{padding:12px}.stat-num{font-size:22px}.toolbar{padding:14px;align-items:flex-start}.toolbar-right{width:100%;justify-content:space-between}.month-title{min-width:145px;font-size:15px}.calendar-wrap{padding:9px}.day{min-height:76px;padding:5px 4px}.weekday{padding:9px 2px;font-size:10px}.day-num{width:23px;height:23px;font-size:11px}.event-chip{font-size:9px;padding:4px 4px}.bottom{grid-template-columns:1fr}.agenda-view{padding:14px}.agenda-row{grid-template-columns:53px 1fr}.agenda-row>.category-pill{display:none}.datebox strong{font-size:20px}.agenda-card{padding:11px}.agenda-card h4{font-size:13px}}
+@media(max-width:390px){.month-title{min-width:125px}.day{min-height:67px}.event-chip{font-size:8px}.btn{padding:9px 10px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>📅 Timeline Planner</h1>
-<div class="bar-top">
-  <button id="vAg">Agenda</button><button id="vCal">Kalender</button>
-  <span class="sp"></span>
-  <button id="prev">‹</button><span class="mon" id="mon"></span><button id="next">›</button><button id="today">Hari ini</button>
-  <button class="pri" id="add">+ Kegiatan</button>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">▦</div><div><h1>Timeline Planner</h1><div class="subtitle">Ruang untuk mengatur agenda tim</div></div></div>
+    <div class="top-actions">
+      <button class="btn" id="exportBtn">⇩ <span>Export data</span></button>
+      <button class="btn" id="importBtn">⇧ <span>Import data</span></button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <button class="btn primary" id="addTop">＋ <span>Kegiatan</span></button>
+    </div>
+  </header>
+  <section class="stats">
+    <div class="stat"><div class="stat-label">TOTAL KEGIATAN</div><div class="stat-num" id="totalStat">4</div></div>
+    <div class="stat"><div class="stat-label">BULAN INI</div><div class="stat-num" id="monthStat">2</div></div>
+    <div class="stat"><div class="stat-label">KATEGORI</div><div class="stat-num" id="categoryStat">3</div></div>
+  </section>
+  <main class="workspace">
+    <div class="toolbar">
+      <div class="tabs"><button class="tab" data-view="agenda">Agenda</button><button class="tab active" data-view="calendar">Kalender</button></div>
+      <div class="month-nav"><button class="icon-btn" id="prevMonth" aria-label="Bulan sebelumnya">‹</button><div class="month-title" id="monthTitle">Desember 2026</div><button class="icon-btn" id="nextMonth" aria-label="Bulan berikutnya">›</button></div>
+      <div class="toolbar-right"><button class="btn" id="todayBtn">Hari ini</button><button class="btn primary" id="addBtn">＋ Kegiatan</button></div>
+    </div>
+    <div id="calendarView" class="calendar-wrap"><div class="calendar" id="calendar"></div></div>
+    <div id="agendaView" class="agenda-view" hidden></div>
+  </main>
+  <section class="bottom">
+    <div class="panel">
+      <div class="panel-head"><h3>Kategori & warna</h3></div>
+      <div class="category-list" id="categoryList"></div>
+      <div class="category-add"><input id="newCategory" placeholder="Nama kategori baru"><input type="color" id="newColor" value="#3478f6" aria-label="Warna kategori"><button class="btn primary" id="addCategory">Tambah</button></div>
+      <div class="help">Buat kategori sesuai kebutuhan kantor. Setiap kategori punya warna sendiri yang akan muncul di kalender dan agenda.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Petunjuk singkat</h3></div>
+      <div style="font-size:13px;line-height:1.8;color:#697184">
+        <div>＋ <b>Tambah kegiatan</b> untuk memasukkan agenda baru.</div>
+        <div>✎ Klik agenda untuk mengedit detail atau menghapusnya.</div>
+        <div>▦ Pilih <b>Agenda</b> untuk daftar kegiatan atau <b>Kalender</b> untuk tampilan bulanan.</div>
+        <div>⇩ Export data untuk menyimpan cadangan. Import untuk memindahkan data ke perangkat lain.</div>
+      </div>
+      <div class="help">Data tersimpan otomatis di browser/perangkat ini. Untuk berbagi data antarperangkat, gunakan Export lalu Import file JSON.</div>
+    </div>
+  </section>
 </div>
 
-<div class="card" id="formCard" hidden>
-  <div class="form">
-    <div class="full"><label>Judul</label><input id="fT"></div>
-    <div><label>Mulai</label><input type="date" id="fS"></div>
-    <div><label>Selesai</label><input type="date" id="fE"></div>
-    <div><label>Jam mulai</label><input type="time" id="fJ"></div>
-    <div><label>Jam selesai</label><input type="time" id="fJ2"></div>
-    <div><label>Lokasi</label><input id="fL"></div>
-    <div><label>PIC</label><input id="fP"></div>
-    <div class="full"><label>Kategori</label><select id="fC"></select></div>
-    <div class="full"><label>Catatan</label><textarea id="fN" rows="2"></textarea></div>
-    <div class="full" style="display:flex;gap:8px"><button class="pri" id="save">Simpan</button><button id="cancel">Batal</button><span class="sp"></span><button id="del">Hapus</button></div>
-  </div>
+<div class="modal-backdrop" id="eventModal">
+ <div class="modal">
+  <div class="modal-head"><h2 id="modalTitle">Tambah kegiatan</h2><button class="mini-btn" id="closeModal" aria-label="Tutup">✕</button></div>
+  <form id="eventForm">
+   <div class="modal-body">
+    <div class="field"><label for="eventName">Nama kegiatan *</label><input id="eventName" required maxlength="90" placeholder="Contoh: Mega Seminar"></div>
+    <div class="two">
+      <div class="field"><label for="eventDate">Tanggal *</label><input id="eventDate" type="date" required></div>
+      <div class="field"><label for="eventCategory">Kategori</label><select id="eventCategory"></select></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="eventTime">Jam (opsional)</label><input id="eventTime" type="time"></div>
+      <div class="field"><label for="eventLocation">Lokasi / platform</label><input id="eventLocation" placeholder="Online / Offline"></div>
+    </div>
+    <div class="field"><label for="eventPic">PIC (opsional)</label><input id="eventPic" placeholder="Nama penanggung jawab"></div>
+    <div class="field"><label for="eventNotes">Catatan (opsional)</label><textarea id="eventNotes" rows="3" placeholder="Detail atau kebutuhan acara..."></textarea></div>
+   </div>
+   <div class="modal-actions"><button type="button" class="btn danger" id="deleteEvent" style="display:none">Hapus</button><div class="modal-actions-right"><button type="button" class="btn" id="cancelModal">Batal</button><button type="submit" class="btn primary">Simpan kegiatan</button></div></div>
+  </form>
+ </div>
 </div>
-
-<div class="card"><div id="cal" hidden></div><div id="ag" hidden></div></div>
-
-<div class="card">
-  <b>Kategori &amp; warna</b>
-  <div id="cats" style="margin-top:8px"></div>
-  <button id="addCat">+ Kategori</button>
-</div>
-
-<div class="card">
-  <b>Sinkron GitHub</b>
-  <p class="mut">Agenda disimpan di <code>plan.json</code> pada repo ini. Token (izin Contents: read &amp; write) hanya disimpan di browser ini.</p>
-  <div class="form">
-    <div><label>Repo (pemilik/nama)</label><input id="gR" placeholder="username/agenda-kantor"></div>
-    <div><label>Branch</label><input id="gB"></div>
-    <div class="full"><label>Token GitHub</label><input id="gT" type="password" placeholder="github_pat_..."></div>
-  </div>
-  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="pri" id="gSave">Simpan ke GitHub</button><button id="gLoad">Muat dari GitHub</button></div>
-  <div class="mut" id="msg" style="margin-top:6px"></div>
-</div>
-</div>
-
+<div class="toast" id="toast"></div>
 <script>
-const $=s=>document.querySelector(s),DAY=864e5,KEY="timeline-planner-v2";
-const MN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-const uid=()=>Math.random().toString(36).slice(2,8);
-const pd=s=>{const[a,b,c]=s.split("-").map(Number);return Date.UTC(a,b-1,c)};
-const fd=t=>new Date(t).toISOString().slice(0,10);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const now=new Date(),TODAY=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
-let Y=now.getFullYear(),M=now.getMonth(),view="ag",editing=null;
-
-function sample(){
-  const c=[{id:"a",name:"Preview class",color:"#2f6fed"},{id:"b",name:"Seminar",color:"#e0703a"},{id:"c",name:"Training",color:"#2e9e6b"}];
-  return{cats:c,items:[
-    {id:uid(),title:"Preview class rekrut",start:"2026-12-11",end:"2026-12-11",cat:"a",note:""},
-    {id:uid(),title:"Preview class editing",start:"2026-12-13",end:"2026-12-13",cat:"a",note:""},
-    {id:uid(),title:"Mega seminar",start:"2027-01-03",end:"2027-01-03",cat:"b",note:""},
-    {id:uid(),title:"Training editing offline",start:"2027-01-17",end:"2027-01-17",cat:"c",note:""}]};
-}
-let S=(()=>{try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return sample()})();
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const col=id=>(S.cats.find(c=>c.id===id)||S.cats[0]||{color:"#888"}).color;
-
+const KEY='timelinePlanner.office.v1';
+const defaultCategories=[
+ {id:'preview',name:'Preview class',color:'#3478f6'},
+ {id:'seminar',name:'Seminar',color:'#e47b3c'},
+ {id:'training',name:'Training',color:'#2e9d72'}
+];
+const seedEvents=[
+ {id:'seed-1',title:'Preview Class Rekrut',date:'2026-12-11',category:'preview',time:'',location:'',pic:'',notes:''},
+ {id:'seed-2',title:'Preview Class Editing',date:'2026-12-13',category:'preview',time:'',location:'',pic:'',notes:''},
+ {id:'seed-3',title:'Mega Seminar',date:'2027-01-03',category:'seminar',time:'',location:'',pic:'',notes:''},
+ {id:'seed-4',title:'Training Editing Offline',date:'2027-01-17',category:'training',time:'',location:'',pic:'',notes:''}
+];
+let data=loadData(),view='calendar',cursor=new Date(2026,11,1),editingId=null;
+function loadData(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.events)&&Array.isArray(x.categories))return x}catch(e){}return {events:seedEvents,categories:defaultCategories}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const monthNames=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const dayNames=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+function cat(id){return data.categories.find(c=>c.id===id)||{name:'Lainnya',color:'#8992a3'}}
+function sortedEvents(){return [...data.events].sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''))}
 function render(){
-  $("#mon").textContent=MN[M]+" "+Y;
-  $("#vCal").classList.toggle("on",view==="cal");$("#vAg").classList.toggle("on",view==="ag");
-  ["#prev","#mon","#next","#today"].forEach(s=>$(s).hidden=view==="ag");$("#cal").hidden=view!=="cal";$("#ag").hidden=view!=="ag";
-  const ms=Date.UTC(Y,M,1),n=new Date(Date.UTC(Y,M+1,0)).getUTCDate(),me=ms+(n-1)*DAY;
-  const items=S.items.filter(i=>pd(i.start)<=me&&pd(i.end)>=ms).sort((a,b)=>pd(a.start)-pd(b.start));
-  if(view==="cal"){
-    const off=(new Date(ms).getUTCDay()+6)%7,tot=Math.ceil((off+n)/7)*7;
-    let h='<div class="cal">'+["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="dh">${x}</div>`).join("");
-    for(let k=0;k<tot;k++){const d=k-off+1;
-      if(d<1||d>n){h+="<div></div>";continue}
-      const t=ms+(d-1)*DAY,w=k%7,on=items.filter(i=>pd(i.start)<=t&&pd(i.end)>=t);
-      h+=`<div class="${w>4?"we":""} ${t===TODAY?"td":""}" data-day="${fd(t)}"><b>${d}</b>`+on.slice(0,3).map(i=>`<span class="chip" data-id="${i.id}" style="background:${col(i.cat)}">${i.tm?esc(i.tm)+" ":""}${esc(i.title)}</span>`).join("")+(on.length>3?`<span class="mut">+${on.length-3}</span>`:"")+"</div>"}
-    $("#cal").innerHTML=h+"</div>";
-  }else{
-    const all=[...S.items].sort((a,b)=>pd(a.start)-pd(b.start)||(a.tm||"").localeCompare(b.tm||"")),D=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
-    const meta=i=>[i.tm?i.tm+(i.te?"–"+i.te:""):"",i.loc?"📍 "+i.loc:"",i.pic?"👤 "+i.pic:""].filter(Boolean).map(esc).join(" · ");
-    const f=s=>{const x=new Date(pd(s));return D[x.getUTCDay()]+", "+x.getUTCDate()+" "+MN[x.getUTCMonth()].slice(0,3)+" "+x.getUTCFullYear()};
-    $("#ag").innerHTML=all.length?all.map(i=>`<div data-id="${i.id}" style="display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer;${pd(i.end)<TODAY?"opacity:.5":""}"><span style="width:10px;height:10px;border-radius:50%;background:${col(i.cat)};flex:none"></span><div><div>${esc(i.title)}</div><div class="mut">${f(i.start)}${i.end!==i.start?" – "+f(i.end):""}</div>${meta(i)?`<div class="mut">${meta(i)}</div>`:""}</div></div>`).join(""):'<div class="empty">Belum ada agenda.</div>';
-  }
+ $('monthTitle').textContent=monthNames[cursor.getMonth()]+' '+cursor.getFullYear();
+ $('totalStat').textContent=data.events.length;
+ $('monthStat').textContent=data.events.filter(e=>parse(e.date).getMonth()===cursor.getMonth()&&parse(e.date).getFullYear()===cursor.getFullYear()).length;
+ $('categoryStat').textContent=data.categories.length;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ $('calendarView').hidden=view!=='calendar';$('agendaView').hidden=view!=='agenda';
+ renderCalendar();renderAgenda();renderCategories();renderCategorySelect();
 }
-function renderCats(){
-  $("#cats").innerHTML=S.cats.map(c=>`<div class="cat" data-c="${c.id}"><input type="color" value="${c.color}"><input type="text" value="${esc(c.name)}"><button>✕</button></div>`).join("");
-  $("#fC").innerHTML=S.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+function renderCalendar(){
+ const el=$('calendar');el.innerHTML='';
+ ['Sen','Sel','Rab','Kam','Jum','Sab','Min'].forEach(n=>{const h=document.createElement('div');h.className='weekday';h.textContent=n;el.append(h)});
+ const y=cursor.getFullYear(),m=cursor.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,start=new Date(y,m,1-offset);
+ const today=iso(new Date());
+ for(let i=0;i<42;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);const key=iso(d),cell=document.createElement('div');
+  cell.className='day'+(d.getMonth()!==m?' out':'')+(key===today?' today':'');
+  const num=document.createElement('div');num.className='day-num';num.textContent=d.getDate();cell.append(num);
+  const matches=sortedEvents().filter(e=>e.date===key);
+  matches.slice(0,3).forEach(e=>{const b=document.createElement('button');b.className='event-chip';b.style.background=cat(e.category).color;b.textContent=e.title;b.title=e.title;b.addEventListener('click',ev=>{ev.stopPropagation();openEvent(e.id)});cell.append(b)});
+  if(matches.length>3){const more=document.createElement('div');more.className='more';more.textContent=`+${matches.length-3} lainnya`;cell.append(more)}
+  cell.addEventListener('click',()=>openEvent(null,key));el.append(cell);
+ }
 }
-function openForm(i,day){
-  editing=i?i.id:null;$("#formCard").hidden=false;
-  $("#fT").value=i?i.title:"";$("#fS").value=i?i.start:(day||fd(TODAY));$("#fE").value=i?i.end:(day||fd(TODAY));
-  $("#fC").value=i?i.cat:S.cats[0].id;$("#fN").value=i?i.note:"";$("#fJ").value=i&&i.tm||"";$("#fJ2").value=i&&i.te||"";$("#fL").value=i&&i.loc||"";$("#fP").value=i&&i.pic||"";$("#del").hidden=!i;
-  $("#formCard").scrollIntoView({behavior:"smooth",block:"nearest"});$("#fT").focus();
+function renderAgenda(){
+ const el=$('agendaView');el.innerHTML='';
+ const events=sortedEvents();if(!events.length){el.innerHTML='<div class="empty"><b>Belum ada agenda</b>Tambahkan kegiatan untuk mulai menyusun timeline kantor.</div>';return}
+ const groups=new Map();events.forEach(e=>{const d=parse(e.date),k=`${d.getFullYear()}-${d.getMonth()}`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)});
+ groups.forEach(list=>{
+  const d=parse(list[0].date),section=document.createElement('section');section.className='month-group';
+  const heading=document.createElement('h3');heading.textContent=monthNames[d.getMonth()].toUpperCase()+' '+d.getFullYear();section.append(heading);
+  list.forEach(e=>{
+   const date=parse(e.date),row=document.createElement('div');row.className='agenda-row';
+   const db=document.createElement('div');db.className='datebox';db.innerHTML=`<strong>${pad(date.getDate())}</strong><span>${dayNames[date.getDay()].toUpperCase()}</span>`;
+   const card=document.createElement('div');card.className='agenda-card';card.style.borderLeftColor=cat(e.category).color;
+   const info=document.createElement('div');info.style.minWidth='0';const title=document.createElement('h4');title.textContent=e.title;const meta=document.createElement('div');meta.className='agenda-meta';meta.textContent=[e.time,e.location,e.pic].filter(Boolean).join(' · ')||cat(e.category).name;info.append(title,meta);card.append(info);card.addEventListener('click',()=>openEvent(e.id));card.style.cursor='pointer';
+   const pill=document.createElement('span');pill.className='category-pill';pill.textContent=cat(e.category).name;pill.style.background=cat(e.category).color+'20';pill.style.color=cat(e.category).color;
+   row.append(db,card,pill);section.append(row);
+  });el.append(section);
+ });
 }
-$("#save").onclick=()=>{
-  const t=$("#fT").value.trim(),s=$("#fS").value,e=$("#fE").value;
-  if(!t||!s||!e){$("#fT").focus();return}
-  const o={id:editing||uid(),title:t,start:s<=e?s:e,end:s<=e?e:s,cat:$("#fC").value,note:$("#fN").value,tm:$("#fJ").value,te:$("#fJ2").value,loc:$("#fL").value.trim(),pic:$("#fP").value.trim()};
-  if(editing)S.items=S.items.map(i=>i.id===editing?o:i);else S.items.push(o);
-  $("#formCard").hidden=true;persist();render();
-};
-$("#cancel").onclick=()=>$("#formCard").hidden=true;
-$("#fS").onchange=()=>{if(!$("#fE").value||$("#fE").value<$("#fS").value)$("#fE").value=$("#fS").value};
-$("#del").onclick=()=>{S.items=S.items.filter(i=>i.id!==editing);$("#formCard").hidden=true;persist();render()};
-$("#add").onclick=()=>openForm();
-document.addEventListener("click",e=>{
-  const el=e.target.closest("[data-id]");
-  if(el){e.stopPropagation();openForm(S.items.find(i=>i.id===el.dataset.id));return}
-  const dd=e.target.closest("[data-day]");if(dd)openForm(null,dd.dataset.day);
+function renderCategories(){
+ const el=$('categoryList');el.innerHTML='';
+ data.categories.forEach(c=>{
+  const row=document.createElement('div');row.className='category-item';
+  const color=document.createElement('input');color.type='color';color.value=c.color;color.className='swatch';color.title='Ubah warna';color.addEventListener('input',()=>{c.color=color.value;save()});
+  const name=document.createElement('input');name.value=c.name;name.setAttribute('aria-label','Nama kategori');name.addEventListener('change',()=>{c.name=name.value.trim()||c.name;save()});
+  const del=document.createElement('button');del.className='mini-btn';del.textContent='×';del.title='Hapus kategori';del.addEventListener('click',()=>{if(data.events.some(e=>e.category===c.id)){toast('Kategori masih dipakai agenda. Ubah kategori agenda dulu.');return}if(confirm(`Hapus kategori "${c.name}"?`)){data.categories=data.categories.filter(x=>x.id!==c.id);save()}});
+  row.append(color,name,del);el.append(row);
+ });
+}
+function renderCategorySelect(){
+ const s=$('eventCategory');const old=s.value;s.innerHTML='';
+ data.categories.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;s.append(o)});
+ if(data.categories.some(c=>c.id===old))s.value=old;
+}
+function openEvent(id=null,date=''){
+ editingId=id;const e=id?data.events.find(x=>x.id===id):null;
+ $('modalTitle').textContent=e?'Edit kegiatan':'Tambah kegiatan';$('eventName').value=e?.title||'';
+ $('eventDate').value=e?.date||date||iso(new Date());$('eventTime').value=e?.time||'';
+ $('eventLocation').value=e?.location||'';$('eventPic').value=e?.pic||'';$('eventNotes').value=e?.notes||'';
+ renderCategorySelect();$('eventCategory').value=e?.category||data.categories[0]?.id||'';
+ $('deleteEvent').style.display=e?'inline-flex':'none';$('eventModal').classList.add('open');$('eventName').focus();
+}
+function closeModal(){$('eventModal').classList.remove('open');editingId=null}
+$('eventForm').addEventListener('submit',ev=>{
+ ev.preventDefault();const title=$('eventName').value.trim();if(!title)return;
+ const item={id:editingId||('evt-'+Date.now()),title,date:$('eventDate').value,category:$('eventCategory').value,time:$('eventTime').value,location:$('eventLocation').value.trim(),pic:$('eventPic').value.trim(),notes:$('eventNotes').value.trim()};
+ if(editingId){const i=data.events.findIndex(e=>e.id===editingId);data.events[i]=item}else data.events.push(item);
+ cursor=parse(item.date);closeModal();save();toast('Agenda berhasil disimpan');
 });
-$("#vAg").onclick=()=>{view="ag";render()};$("#vCal").onclick=()=>{view="cal";render()};
-$("#prev").onclick=()=>{M--;if(M<0){M=11;Y--}render()};
-$("#next").onclick=()=>{M++;if(M>11){M=0;Y++}render()};
-$("#today").onclick=()=>{Y=now.getFullYear();M=now.getMonth();render()};
-$("#cats").addEventListener("input",e=>{const r=e.target.closest(".cat"),c=S.cats.find(x=>x.id===r.dataset.c);
-  if(e.target.type==="color")c.color=e.target.value;else c.name=e.target.value;persist();render();
-  const v=$("#fC").value;$("#fC").innerHTML=S.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");$("#fC").value=v});
-$("#cats").addEventListener("click",e=>{if(e.target.tagName!=="BUTTON"||S.cats.length<2)return;
-  const id=e.target.closest(".cat").dataset.c;S.cats=S.cats.filter(c=>c.id!==id);persist();renderCats();render()});
-$("#addCat").onclick=()=>{S.cats.push({id:uid(),name:"Kategori baru",color:"#8a5cf6"});persist();renderCats()};
-const say=t=>$("#msg").textContent=t;
-const G=(()=>{try{return JSON.parse(localStorage.getItem("gh-cfg"))||{}}catch(e){return{}}})();
-const gh=location.hostname.endsWith(".github.io")?location.hostname.split(".")[0]+"/"+(location.pathname.split("/")[1]||""):"";
-$("#gR").value=G.repo||(gh.endsWith("/")?"":gh);$("#gB").value=G.br||"main";$("#gT").value=G.tk||"";
-const saveCfg=()=>{try{localStorage.setItem("gh-cfg",JSON.stringify({repo:$("#gR").value.trim(),br:$("#gB").value.trim()||"main",tk:$("#gT").value.trim()}))}catch(e){}};
-const br=()=>$("#gB").value.trim()||"main";
-const api=()=>"https://api.github.com/repos/"+$("#gR").value.trim()+"/contents/plan.json";
-const hdr=()=>({Authorization:"Bearer "+$("#gT").value.trim(),Accept:"application/vnd.github+json"});
-const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
-const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
-const ok=d=>d&&Array.isArray(d.items)&&Array.isArray(d.cats)&&d.cats.length;
-$("#gLoad").onclick=async()=>{saveCfg();say("Memuat...");
-  try{const r=await fetch(api()+"?ref="+encodeURIComponent(br()),{headers:hdr()});
-  if(!r.ok)throw new Error(r.status);const d=JSON.parse(b64d((await r.json()).content));
-  if(!ok(d))throw new Error("format");
-  S=d;persist();renderCats();render();say("Berhasil dimuat dari GitHub.")}catch(e){say("Gagal memuat ("+e.message+"). Cek repo, branch, dan token.")}};
-$("#gSave").onclick=async()=>{saveCfg();say("Menyimpan...");
-  try{const g=await fetch(api()+"?ref="+encodeURIComponent(br()),{headers:hdr()});
-  if(!g.ok&&g.status!==404)throw new Error(g.status);
-  const sha=g.ok?(await g.json()).sha:undefined;
-  const r=await fetch(api(),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Update agenda",content:b64e(JSON.stringify(S,null,2)),branch:br(),sha})});
-  if(!r.ok)throw new Error(r.status);say("Tersimpan ke GitHub.")}catch(e){say("Gagal menyimpan ("+e.message+"). Cek izin token (Contents: read & write).")}};
-fetch("plan.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(ok(d)){S=d;persist();renderCats();render()}}).catch(()=>{});
-renderCats();render();
+$('deleteEvent').addEventListener('click',()=>{if(editingId&&confirm('Hapus kegiatan ini?')){data.events=data.events.filter(e=>e.id!==editingId);closeModal();save();toast('Agenda dihapus')}});
+$('closeModal').onclick=closeModal;$('cancelModal').onclick=closeModal;
+$('eventModal').addEventListener('click',e=>{if(e.target===$('eventModal'))closeModal()});
+$('addBtn').onclick=()=>openEvent();$('addTop').onclick=()=>openEvent();
+$('prevMonth').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);render()};
+$('nextMonth').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);render()};
+$('todayBtn').onclick=()=>{cursor=new Date();cursor.setDate(1);render()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+$('addCategory').onclick=()=>{const name=$('newCategory').value.trim();if(!name){toast('Isi nama kategori dulu');return}if(data.categories.some(c=>c.name.toLowerCase()===name.toLowerCase())){toast('Kategori sudah ada');return}data.categories.push({id:'cat-'+Date.now(),name,color:$('newColor').value});$('newCategory').value='';save();toast('Kategori ditambahkan')};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='timeline-planner-backup.json';a.click();URL.revokeObjectURL(a.href);toast('File backup berhasil dibuat')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.events)||!Array.isArray(x.categories))throw Error();if(confirm('Import akan mengganti data yang ada di perangkat ini. Lanjutkan?')){data=x;save();toast('Data berhasil diimpor')}}catch(err){toast('File tidak valid. Gunakan backup dari Timeline Planner.')}e.target.value=''};
+let toastTimer;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+render();
 </script>
 </body>
 </html>
