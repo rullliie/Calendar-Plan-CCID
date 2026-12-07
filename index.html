@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timeline Planner</title>
+<style>
+:root{--bg:#fafaf7;--card:#fff;--tx:#1f2328;--mut:#6b7280;--line:#e5e5df;--acc:#2f6fed;--wk:#f3f3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181c;--card:#1e2126;--tx:#e8eaed;--mut:#9aa0a6;--line:#2e3238;--acc:#6b9bff;--wk:#1a1d21;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181c;--card:#1e2126;--tx:#e8eaed;--mut:#9aa0a6;--line:#2e3238;--acc:#6b9bff;--wk:#1a1d21;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:14px}
+h1{font-size:19px;margin:0 0 10px}
+.bar-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+.sp{flex:1}
+.mon{font-weight:600;min-width:130px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px}
+.scroll{overflow-x:auto}
+.row{display:grid;grid-template-columns:130px repeat(var(--n),28px);align-items:center;min-height:34px;border-bottom:1px solid var(--line);background-image:repeating-linear-gradient(90deg,transparent 0 27px,var(--line) 27px 28px);background-position:130px 0;background-repeat:no-repeat;background-size:calc(28px*var(--n)) 100%}
+.row.hd{background-image:none;text-align:center;font-size:11px;color:var(--mut)}
+.hd div{padding:3px 0}.hd .we{background:var(--wk)}.hd .td{color:var(--acc);font-weight:700}
+.lbl{grid-row:1;grid-column:1;position:sticky;left:0;background:var(--card);padding:0 8px 0 2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2;height:100%;display:flex;align-items:center}
+.bar{grid-row:1;height:22px;border-radius:6px;color:#fff;font-size:12px;padding:2px 7px;overflow:hidden;white-space:nowrap;cursor:pointer;margin:0 1px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cal>div{background:var(--card);min-height:76px;padding:3px;font-size:11px;cursor:pointer;min-width:0}
+.cal .dh{min-height:0;text-align:center;color:var(--mut);cursor:default;padding:5px}
+.cal .we{background:var(--wk)}.cal .td b{color:var(--acc)}
+.chip{display:block;color:#fff;border-radius:4px;padding:1px 4px;margin-top:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form .full{grid-column:1/-1}
+.form label{font-size:12px;color:var(--mut);display:block}
+.form input,.form select,.form textarea{width:100%}
+.cat{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.cat input[type=color]{width:38px;height:32px;padding:2px}
+.cat input[type=text]{flex:1}
+textarea.js{width:100%;height:110px;font:12px/1.4 ui-monospace,monospace}
+.mut{color:var(--mut);font-size:13px}
+.empty{padding:22px;text-align:center;color:var(--mut)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📅 Timeline Planner</h1>
+<div class="bar-top">
+  <button id="vAg">Agenda</button><button id="vCal">Kalender</button>
+  <span class="sp"></span>
+  <button id="prev">‹</button><span class="mon" id="mon"></span><button id="next">›</button><button id="today">Hari ini</button>
+  <button class="pri" id="add">+ Kegiatan</button>
+</div>
+
+<div class="card" id="formCard" hidden>
+  <div class="form">
+    <div class="full"><label>Judul</label><input id="fT"></div>
+    <div><label>Mulai</label><input type="date" id="fS"></div>
+    <div><label>Selesai</label><input type="date" id="fE"></div>
+    <div><label>Jam mulai</label><input type="time" id="fJ"></div>
+    <div><label>Jam selesai</label><input type="time" id="fJ2"></div>
+    <div><label>Lokasi</label><input id="fL"></div>
+    <div><label>PIC</label><input id="fP"></div>
+    <div class="full"><label>Kategori</label><select id="fC"></select></div>
+    <div class="full"><label>Catatan</label><textarea id="fN" rows="2"></textarea></div>
+    <div class="full" style="display:flex;gap:8px"><button class="pri" id="save">Simpan</button><button id="cancel">Batal</button><span class="sp"></span><button id="del">Hapus</button></div>
+  </div>
+</div>
+
+<div class="card"><div id="cal" hidden></div><div id="ag" hidden></div></div>
+
+<div class="card">
+  <b>Kategori &amp; warna</b>
+  <div id="cats" style="margin-top:8px"></div>
+  <button id="addCat">+ Kategori</button>
+</div>
+
+<div class="card">
+  <b>Sinkron GitHub</b>
+  <p class="mut">Agenda disimpan di <code>plan.json</code> pada repo ini. Token (izin Contents: read &amp; write) hanya disimpan di browser ini.</p>
+  <div class="form">
+    <div><label>Repo (pemilik/nama)</label><input id="gR" placeholder="username/agenda-kantor"></div>
+    <div><label>Branch</label><input id="gB"></div>
+    <div class="full"><label>Token GitHub</label><input id="gT" type="password" placeholder="github_pat_..."></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="pri" id="gSave">Simpan ke GitHub</button><button id="gLoad">Muat dari GitHub</button></div>
+  <div class="mut" id="msg" style="margin-top:6px"></div>
+</div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),DAY=864e5,KEY="timeline-planner-v2";
+const MN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const uid=()=>Math.random().toString(36).slice(2,8);
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return Date.UTC(a,b-1,c)};
+const fd=t=>new Date(t).toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const now=new Date(),TODAY=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+let Y=now.getFullYear(),M=now.getMonth(),view="ag",editing=null;
+
+function sample(){
+  const c=[{id:"a",name:"Preview class",color:"#2f6fed"},{id:"b",name:"Seminar",color:"#e0703a"},{id:"c",name:"Training",color:"#2e9e6b"}];
+  return{cats:c,items:[
+    {id:uid(),title:"Preview class rekrut",start:"2026-12-11",end:"2026-12-11",cat:"a",note:""},
+    {id:uid(),title:"Preview class editing",start:"2026-12-13",end:"2026-12-13",cat:"a",note:""},
+    {id:uid(),title:"Mega seminar",start:"2027-01-03",end:"2027-01-03",cat:"b",note:""},
+    {id:uid(),title:"Training editing offline",start:"2027-01-17",end:"2027-01-17",cat:"c",note:""}]};
+}
+let S=(()=>{try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return sample()})();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const col=id=>(S.cats.find(c=>c.id===id)||S.cats[0]||{color:"#888"}).color;
+
+function render(){
+  $("#mon").textContent=MN[M]+" "+Y;
+  $("#vCal").classList.toggle("on",view==="cal");$("#vAg").classList.toggle("on",view==="ag");
+  ["#prev","#mon","#next","#today"].forEach(s=>$(s).hidden=view==="ag");$("#cal").hidden=view!=="cal";$("#ag").hidden=view!=="ag";
+  const ms=Date.UTC(Y,M,1),n=new Date(Date.UTC(Y,M+1,0)).getUTCDate(),me=ms+(n-1)*DAY;
+  const items=S.items.filter(i=>pd(i.start)<=me&&pd(i.end)>=ms).sort((a,b)=>pd(a.start)-pd(b.start));
+  if(view==="cal"){
+    const off=(new Date(ms).getUTCDay()+6)%7,tot=Math.ceil((off+n)/7)*7;
+    let h='<div class="cal">'+["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="dh">${x}</div>`).join("");
+    for(let k=0;k<tot;k++){const d=k-off+1;
+      if(d<1||d>n){h+="<div></div>";continue}
+      const t=ms+(d-1)*DAY,w=k%7,on=items.filter(i=>pd(i.start)<=t&&pd(i.end)>=t);
+      h+=`<div class="${w>4?"we":""} ${t===TODAY?"td":""}" data-day="${fd(t)}"><b>${d}</b>`+on.slice(0,3).map(i=>`<span class="chip" data-id="${i.id}" style="background:${col(i.cat)}">${i.tm?esc(i.tm)+" ":""}${esc(i.title)}</span>`).join("")+(on.length>3?`<span class="mut">+${on.length-3}</span>`:"")+"</div>"}
+    $("#cal").innerHTML=h+"</div>";
+  }else{
+    const all=[...S.items].sort((a,b)=>pd(a.start)-pd(b.start)||(a.tm||"").localeCompare(b.tm||"")),D=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+    const meta=i=>[i.tm?i.tm+(i.te?"–"+i.te:""):"",i.loc?"📍 "+i.loc:"",i.pic?"👤 "+i.pic:""].filter(Boolean).map(esc).join(" · ");
+    const f=s=>{const x=new Date(pd(s));return D[x.getUTCDay()]+", "+x.getUTCDate()+" "+MN[x.getUTCMonth()].slice(0,3)+" "+x.getUTCFullYear()};
+    $("#ag").innerHTML=all.length?all.map(i=>`<div data-id="${i.id}" style="display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer;${pd(i.end)<TODAY?"opacity:.5":""}"><span style="width:10px;height:10px;border-radius:50%;background:${col(i.cat)};flex:none"></span><div><div>${esc(i.title)}</div><div class="mut">${f(i.start)}${i.end!==i.start?" – "+f(i.end):""}</div>${meta(i)?`<div class="mut">${meta(i)}</div>`:""}</div></div>`).join(""):'<div class="empty">Belum ada agenda.</div>';
+  }
+}
+function renderCats(){
+  $("#cats").innerHTML=S.cats.map(c=>`<div class="cat" data-c="${c.id}"><input type="color" value="${c.color}"><input type="text" value="${esc(c.name)}"><button>✕</button></div>`).join("");
+  $("#fC").innerHTML=S.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+}
+function openForm(i,day){
+  editing=i?i.id:null;$("#formCard").hidden=false;
+  $("#fT").value=i?i.title:"";$("#fS").value=i?i.start:(day||fd(TODAY));$("#fE").value=i?i.end:(day||fd(TODAY));
+  $("#fC").value=i?i.cat:S.cats[0].id;$("#fN").value=i?i.note:"";$("#fJ").value=i&&i.tm||"";$("#fJ2").value=i&&i.te||"";$("#fL").value=i&&i.loc||"";$("#fP").value=i&&i.pic||"";$("#del").hidden=!i;
+  $("#formCard").scrollIntoView({behavior:"smooth",block:"nearest"});$("#fT").focus();
+}
+$("#save").onclick=()=>{
+  const t=$("#fT").value.trim(),s=$("#fS").value,e=$("#fE").value;
+  if(!t||!s||!e){$("#fT").focus();return}
+  const o={id:editing||uid(),title:t,start:s<=e?s:e,end:s<=e?e:s,cat:$("#fC").value,note:$("#fN").value,tm:$("#fJ").value,te:$("#fJ2").value,loc:$("#fL").value.trim(),pic:$("#fP").value.trim()};
+  if(editing)S.items=S.items.map(i=>i.id===editing?o:i);else S.items.push(o);
+  $("#formCard").hidden=true;persist();render();
+};
+$("#cancel").onclick=()=>$("#formCard").hidden=true;
+$("#fS").onchange=()=>{if(!$("#fE").value||$("#fE").value<$("#fS").value)$("#fE").value=$("#fS").value};
+$("#del").onclick=()=>{S.items=S.items.filter(i=>i.id!==editing);$("#formCard").hidden=true;persist();render()};
+$("#add").onclick=()=>openForm();
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-id]");
+  if(el){e.stopPropagation();openForm(S.items.find(i=>i.id===el.dataset.id));return}
+  const dd=e.target.closest("[data-day]");if(dd)openForm(null,dd.dataset.day);
+});
+$("#vAg").onclick=()=>{view="ag";render()};$("#vCal").onclick=()=>{view="cal";render()};
+$("#prev").onclick=()=>{M--;if(M<0){M=11;Y--}render()};
+$("#next").onclick=()=>{M++;if(M>11){M=0;Y++}render()};
+$("#today").onclick=()=>{Y=now.getFullYear();M=now.getMonth();render()};
+$("#cats").addEventListener("input",e=>{const r=e.target.closest(".cat"),c=S.cats.find(x=>x.id===r.dataset.c);
+  if(e.target.type==="color")c.color=e.target.value;else c.name=e.target.value;persist();render();
+  const v=$("#fC").value;$("#fC").innerHTML=S.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");$("#fC").value=v});
+$("#cats").addEventListener("click",e=>{if(e.target.tagName!=="BUTTON"||S.cats.length<2)return;
+  const id=e.target.closest(".cat").dataset.c;S.cats=S.cats.filter(c=>c.id!==id);persist();renderCats();render()});
+$("#addCat").onclick=()=>{S.cats.push({id:uid(),name:"Kategori baru",color:"#8a5cf6"});persist();renderCats()};
+const say=t=>$("#msg").textContent=t;
+const G=(()=>{try{return JSON.parse(localStorage.getItem("gh-cfg"))||{}}catch(e){return{}}})();
+const gh=location.hostname.endsWith(".github.io")?location.hostname.split(".")[0]+"/"+(location.pathname.split("/")[1]||""):"";
+$("#gR").value=G.repo||(gh.endsWith("/")?"":gh);$("#gB").value=G.br||"main";$("#gT").value=G.tk||"";
+const saveCfg=()=>{try{localStorage.setItem("gh-cfg",JSON.stringify({repo:$("#gR").value.trim(),br:$("#gB").value.trim()||"main",tk:$("#gT").value.trim()}))}catch(e){}};
+const br=()=>$("#gB").value.trim()||"main";
+const api=()=>"https://api.github.com/repos/"+$("#gR").value.trim()+"/contents/plan.json";
+const hdr=()=>({Authorization:"Bearer "+$("#gT").value.trim(),Accept:"application/vnd.github+json"});
+const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+const ok=d=>d&&Array.isArray(d.items)&&Array.isArray(d.cats)&&d.cats.length;
+$("#gLoad").onclick=async()=>{saveCfg();say("Memuat...");
+  try{const r=await fetch(api()+"?ref="+encodeURIComponent(br()),{headers:hdr()});
+  if(!r.ok)throw new Error(r.status);const d=JSON.parse(b64d((await r.json()).content));
+  if(!ok(d))throw new Error("format");
+  S=d;persist();renderCats();render();say("Berhasil dimuat dari GitHub.")}catch(e){say("Gagal memuat ("+e.message+"). Cek repo, branch, dan token.")}};
+$("#gSave").onclick=async()=>{saveCfg();say("Menyimpan...");
+  try{const g=await fetch(api()+"?ref="+encodeURIComponent(br()),{headers:hdr()});
+  if(!g.ok&&g.status!==404)throw new Error(g.status);
+  const sha=g.ok?(await g.json()).sha:undefined;
+  const r=await fetch(api(),{method:"PUT",headers:hdr(),body:JSON.stringify({message:"Update agenda",content:b64e(JSON.stringify(S,null,2)),branch:br(),sha})});
+  if(!r.ok)throw new Error(r.status);say("Tersimpan ke GitHub.")}catch(e){say("Gagal menyimpan ("+e.message+"). Cek izin token (Contents: read & write).")}};
+fetch("plan.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(ok(d)){S=d;persist();renderCats();render()}}).catch(()=>{});
+renderCats();render();
+</script>
+</body>
+</html>
